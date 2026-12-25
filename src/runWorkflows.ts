@@ -199,8 +199,8 @@ export async function runWorkflows({
                     console.info(`🔼 Running workflow ${workflowName} for project ${projectTitle}`);
 
                     await execCommand({
-                        command: 'git pull',
-                        crashOnError: false,
+                        command: 'git pull --no-rebase --no-edit',
+                        crashOnError: true,
                         cwd: projectPath,
                     });
 
