@@ -103,7 +103,7 @@ export async function runAggregators({ isLooping, runAggregator, runProjects }: 
         console.info(`🔼 Running aggregate ${aggregatorName} for project ${projectTitle}`);
 
         await execCommand({
-            command: 'git pull',
+            command: 'git pull --no-rebase --no-edit',
             crashOnError: false,
             cwd: projectPath,
         });
