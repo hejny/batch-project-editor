@@ -42,10 +42,10 @@ export async function branchesUpdateFeatures({
             }
         });
 
-        await execCommandOnProject('git pull');
+        await execCommandOnProject('git pull --no-rebase --no-edit');
         isChanged =
             isChanged ||
-            (await execCommandOnProject(`git merge ${currentBranch}`)
+            (await execCommandOnProject(`git merge --no-edit ${currentBranch}`)
                 .catch((error) => {
                     return error.message as string;
                 })
